@@ -55,22 +55,32 @@ Monitor listings, track trends, and analyze market dynamics with structured, ded
 
 ## FAQ
 
-<!-- WRITE: 4-6 Q&A pairs relevant to this product -->
-
 **Is it legal to scrape welcometothejungle.com?**
-Web scraping of publicly available data is generally legal. This actor only accesses publicly visible information. Always check the target site's terms of service for your specific use case.
+Web scraping of publicly available data is generally legal. This actor only accesses publicly visible information — the same data any visitor sees. Always review the site's terms of service for your specific use case.
 
 **How does incremental mode work?**
-Each listing gets a content hash. On subsequent runs, only new or changed listings are emitted — saving time, compute, and storage.
+Each listing gets a content hash. On subsequent runs, only new or changed listings are emitted — saving time, compute, and storage. Set `stateKey` to a stable string (e.g. `"wttj-en-developer"`) and it persists across runs.
+
+**Which languages / markets are supported?**
+French (`fr`), English (`en`), German (`de`), Spanish (`es`), and Czech (`cs`). Each language maps to a separate Algolia index with different job pools.
+
+**Can I filter by country or city?**
+Yes — use `countryCode` (e.g. `"FR"`, `"DE"`, `"GB"`) and `location` (e.g. `"Paris"`, `"Berlin"`) to narrow results. Both are optional.
+
+**Does it return full job descriptions?**
+Yes — WTTJ includes formatted job descriptions in search results. Use `descriptionMaxLength` to truncate if needed for token-limited pipelines.
+
+**How is pricing calculated?**
+$0.005 per actor start + $0.001 per result. A typical run of 100 jobs costs approximately $0.10.
 
 ---
 
 ## Known limitations
 
-<!-- WRITE: 4-6 honest limitations -->
-
-- <!-- WRITE: limitation 1 -->
-- <!-- WRITE: limitation 2 -->
+- Algolia's pagination limit caps results at ~1,000 per query (33 pages × 30 results). Narrow your query to stay within this ceiling.
+- Contact data (email, phone) is not available — WTTJ directs candidates through its own apply flow.
+- Language markets are separate indexes — a search in `en` will not return French-only listings even if the same company posts in both.
+- Real-time listings only — no historical archive beyond what is currently live on WTTJ.
 
 ---
 
